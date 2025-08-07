@@ -32,3 +32,14 @@ class TestProductModel(unittest.TestCase):
     def test_find_by_availability(self):
         result = Product.find_by_availability("In Stock")
         self.assertTrue(all(p.availability == "In Stock" for p in result))
+
+
+    def test_create_a_product(self):
+    """It should Create a Product"""
+    product = Product(name="Hat", description="A red fedora", price=59.95)
+    self.assertIsNone(product.id)
+    product.create()
+    self.assertIsNotNone(product.id)
+    self.assertEqual(product.name, "Hat")
+    self.assertEqual(product.description, "A red fedora")
+    self.assertEqual(product.price, 59.95)
